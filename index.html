@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department of History | Discover the Past</title>
+<meta name="description" content="A modern academic history department website.">
+
+<style>
+:root {
+  --navy: #172b40;
+  --gold: #c49a55;
+  --cream: #f7f4ed;
+  --muted: #687581;
+  --border: #e7e2d8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, serif;
+  color: #26313a;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1120px;
+  margin: auto;
+}
+
+.topbar {
+  background: var(--navy);
+  color: white;
+  padding: 10px 0;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+  min-height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--navy);
+}
+
+.brand-mark {
+  background: var(--navy);
+  color: var(--gold);
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.brand strong {
+  display: block;
+  font: bold 16px Arial;
+}
+
+.brand span {
+  font: 10px Arial;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  font: bold 12px Arial;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.menu-button {
+  display: none;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid var(--border);
+  font-size: 20px;
+}
+
+.hero {
+  background: linear-gradient(110deg, #172b40, #3c5265);
+  color: white;
+  padding: 120px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font: bold 11px Arial;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font: normal clamp(42px, 6vw, 72px) Georgia;
+  line-height: 1.1;
+  max-width: 750px;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  max-width: 620px;
+  color: #dce4eb;
+  margin-bottom: 30px;
+  font-size: 17px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 14px 23px;
+  font: bold 12px Arial;
+  letter-spacing: 1px;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: white;
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  margin-left: 10px;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.cream {
+  background: var(--cream);
+}
+
+.heading {
+  max-width: 700px;
+  margin-bottom: 40px;
+}
+
+.heading h2 {
+  color: var(--navy);
+  font: normal clamp(32px, 4vw, 46px) Georgia;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.heading p {
+  color: var(--muted);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-art {
+  min-height: 350px;
+  background: linear-gradient(135deg, #172b40, #9b805a);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 35px;
+  color: white;
+}
+
+.about-art strong {
+  font: bold 130px Georgia;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.about-art span {
+  font: 12px Arial;
+  letter-spacing: 3px;
+}
+
+.about-copy h2 {
+  color: var(--navy);
+  font: normal 36px Georgia;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.about-copy p {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.stat {
+  border-top: 2px solid var(--gold);
+  padding-top: 12px;
+}
+
+.stat strong {
+  display: block;
+  font: 30px Georgia;
+  color: var(--navy);
+}
+
+.stat span {
+  font: 10px Arial;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 28px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #172b4015;
+}
+
+.card-number {
+  color: var(--gold);
+  font: 12px Arial;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font: bold 19px Arial;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+</style>
+</head>
+
+
+<style>
+.faculty-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.avatar {
+  height: 160px;
+  background: linear-gradient(135deg, #263f56, #a78a61);
+  color: white;
+  display: grid;
+  place-items: center;
+  font: 45px Georgia;
+}
+
+.faculty-info {
+  padding: 22px;
+}
+
+.faculty-info h3 {
+  color: var(--navy);
+  font: bold 17px Arial;
+}
+
+.faculty-info span {
+  color: var(--gold);
+  font: 11px Arial;
+  letter-spacing: 1px;
+}
+
+.faculty-info p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.research-banner {
+  background: var(--navy);
+  color: white;
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.research-banner h2 {
+  font: normal 37px Georgia;
+  line-height: 1.2;
+}
+
+.research-banner p {
+  color: #d0d9e0;
+}
+
+.story-card {
+  padding: 0;
+}
+
+.story-image {
+  height: 170px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(135deg, #314c61, #b39870);
+  font: 45px Georgia;
+}
+
+.story-content {
+  padding: 22px;
+}
+
+.story-content h3 {
+  color: var(--navy);
+  margin-bottom: 10px;
+  font: bold 17px Arial;
+}
+
+.story-content p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.testimonial {
+  background: var(--cream);
+  padding: 35px;
+  border-left: 4px solid var(--gold);
+}
+
+.quote {
+  color: var(--gold);
+  font: 60px Georgia;
+}
+
+.testimonial blockquote {
+  color: var(--navy);
+  font-size: 18px;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.testimonial small {
+  font: 11px Arial;
+  color: var(--muted);
+}
+
+.video-box {
+  min-height: 300px;
+  background: linear-gradient(135deg, #172b40, #526a79);
+  color: white;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.play {
+  width: 65px;
+  height: 65px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: auto auto 20px;
+  font-size: 24px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+}
+
+.contact-copy h2 {
+  font: normal 38px Georgia;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.contact-copy p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 14px;
+  border: 1px solid var(--border);
+  font: 14px Arial;
+  width: 100%;
+}
+
+.contact-form textarea {
+  min-height: 130px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--gold);
+}
+
+#formMessage {
+  color: var(--navy);
+  font: 13px Arial;
+}
+
+footer {
+  background: #102235;
+  color: white;
+  padding: 45px 0 25px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+footer p {
+  color: #b7c2cc;
+  font: 12px Arial;
+}
+
+.footer-bottom {
+  border-top: 1px solid #34495b;
+  margin-top: 30px;
+  padding-top: 20px;
+}
+</style>
+
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>ACADEMIC PORTFOLIO DEMONSTRATION</span>
+    <span>DISCOVER THE PAST · SHAPE THE FUTURE</span>
+  </div>
+</div>
+
+<header>
+  <div class="container nav-container">
+    <a href="#home" class="brand">
+      <div class="brand-mark">H</div>
+      <div>
+        <strong>Department of History</strong>
+        <span>KNOWLEDGE · CULTURE · DISCOVERY</span>
+      </div>
+    </a>
+
+    <button class="menu-button" id="menuButton"
+      aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#programs">PROGRAMS</a>
+      <a href="#faculty">FACULTY</a>
+      <a href="#stories">STORIES</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="eyebrow">Understanding yesterday. Inspiring tomorrow.</div>
+    <h1>History is more than the past. It's our future.</h1>
+    <p>
+      Explore the people, events, cultures, and ideas that have shaped
+      our world. Discover how studying history develops critical
+      thinkers and informed citizens.
+    </p>
+    <a href="#about" class="btn">DISCOVER OUR DEPARTMENT</a>
+    <a href="#programs" class="btn btn-outline">EXPLORE PROGRAMS</a>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-art">
+      <strong>H.</strong>
+      <span>THE STUDY OF HUMAN EXPERIENCE</span>
+    </div>
+
+    <div class="about-copy">
+      <div class="eyebrow">About our department</div>
+      <h2>Understanding the world through the study of history.</h2>
+      <p>
+        History helps us understand how societies develop, how
+        cultures interact, and how the past continues to influence
+        our everyday lives.
+      </p>
+      <p>
+        This fictional department website demonstrates how an
+        academic institution can communicate its mission, showcase
+        its faculty, and connect students with opportunities for
+        learning and research.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><strong>01</strong><span>Explore</span></div>
+        <div class="stat"><strong>02</strong><span>Research</span></div>
+        <div class="stat"><strong>03</strong><span>Discover</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" id="programs">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Academic opportunities</div>
+      <h2>Explore the many dimensions of history.</h2>
+      <p>Discover different areas of historical study and research.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-number">01 / STUDY</div>
+        <h3>World History</h3>
+        <p>Explore civilizations, global connections, and historical developments that shaped societies.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-number">02 / STUDY</div>
+        <h3>American History</h3>
+        <p>Investigate the political, social, and cultural developments of the United States.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-number">03 / STUDY</div>
+        <h3>Public History</h3>
+        <p>Discover museums, archives, historical preservation, and the communication of history.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faculty">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Academic community</div>
+      <h2>Meet our faculty.</h2>
+      <p>These are fictional demonstration profiles showing how faculty information could be presented.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card faculty-card">
+        <div class="avatar">JM</div>
+        <div class="faculty-info">
+          <h3>Jordan Mitchell</h3>
+          <span>WORLD HISTORY</span>
+          <p>Research interests include global civilizations, cultural exchange, and historical interpretation.</p>
+        </div>
+      </article>
+
+      <article class="card faculty-card">
+        <div class="avatar">SR</div>
+        <div class="faculty-info">
+          <h3>Sarah Reynolds</h3>
+          <span>AMERICAN HISTORY</span>
+          <p>Focuses on social movements, political history, and the evolution of American institutions.</p>
+        </div>
+      </article>
+
+      <article class="card faculty-card">
+        <div class="avatar">DC</div>
+        <div class="faculty-info">
+          <h3>David Carter</h3>
+          <span>PUBLIC HISTORY</span>
+          <p>Explores museums, archives, historical preservation, and community engagement.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section cream">
+  <div class="container">
+    <div class="research-banner">
+      <div>
+        <div class="eyebrow">Research and discovery</div>
+        <h2>Ask questions. Challenge assumptions. Discover new perspectives.</h2>
+      </div>
+
+      <div>
+        <p>
+          Historical research encourages students to investigate
+          evidence, analyze different perspectives, and communicate
+          complex ideas. This section can feature actual student
+          projects, faculty research, and academic achievements.
+        </p>
+        <br>
+        <a href="#stories" class="btn">EXPLORE STUDENT STORIES</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stories">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Student experiences</div>
+      <h2>Learning extends beyond the classroom.</h2>
+      <p>
+        Celebrate student research, internships, discoveries,
+        and academic experiences.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card story-card">
+        <div class="story-image">01</div>
+        <div class="story-content">
+          <h3>Research and Discovery</h3>
+          <p>
+            Showcase student research projects, historical
+            investigations, and original discoveries.
+          </p>
+        </div>
+      </article>
+
+      <article class="card story-card">
+        <div class="story-image">02</div>
+        <div class="story-content">
+          <h3>Community Engagement</h3>
+          <p>
+            Highlight student participation in museums,
+            community projects, and historical events.
+          </p>
+        </div>
+      </article>
+
+      <article class="card story-card">
+        <div class="story-image">03</div>
+        <div class="story-content">
+          <h3>Career Opportunities</h3>
+          <p>
+            Demonstrate how historical knowledge supports
+            careers in education, research, and archives.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" id="testimonials">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Voices of the community</div>
+      <h2>Every experience tells a story.</h2>
+      <p>
+        This section demonstrates where genuine student and
+        alumni testimonials could appear after permission
+        and interviews.
+      </p>
+    </div>
+
+    <div class="testimonial">
+      <div class="quote">“</div>
+      <blockquote>
+        Your real student testimonial will go here. Share a
+        student's experience, what they learned, and how studying
+        history influenced their goals.
+      </blockquote>
+      <small>
+        SAMPLE TESTIMONIAL — REPLACE WITH AN APPROVED INTERVIEW
+      </small>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="media">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Multimedia and storytelling</div>
+      <h2>Experience history through real voices.</h2>
+      <p>
+        Video interviews can help prospective students connect
+        with faculty, students, and alumni.
+      </p>
+    </div>
+
+    <div class="video-box">
+      <div>
+        <div class="play">▶</div>
+        <h3>Student and Faculty Stories</h3>
+        <p>
+          VIDEO PLACEHOLDER — ADD YOUR OWN INTERVIEW VIDEO HERE
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" id="contact">
+  <div class="container contact-grid">
+
+    <div class="contact-copy">
+      <div class="eyebrow">Get in touch</div>
+
+      <h2>Start your journey with history.</h2>
+
+      <p>
+        Interested in learning more about academic programs,
+        research opportunities, or the department?
+      </p>
+
+      <p>
+        This sample contact section can be updated with real
+        institutional contact information.
+      </p>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+      <input
+        type="text"
+        placeholder="Your name"
+        required
+      >
+
+      <input
+        type="email"
+        placeholder="Your email"
+        required
+      >
+
+      <textarea
+        placeholder="Your message"
+        required
+      ></textarea>
+
+      <button class="btn" type="submit">
+        SUBMIT MESSAGE
+      </button>
+
+      <p id="formMessage" role="status"></p>
+
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div class="brand">
+        <div class="brand-mark">H</div>
+
+        <div>
+          <strong style="color:white">
+            Department of History
+          </strong>
+
+          <span style="color:#b7c2cc">
+            KNOWLEDGE · CULTURE · DISCOVERY
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <p>Academic Portfolio Demonstration</p>
+        <p>Designed as a student web development project.</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © <span id="year"></span>
+        History Department Website Demo.
+        Created for educational and portfolio purposes.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+
+const menuButton = document.getElementById("menuButton");
+
+const navigation = document.getElementById("navigation");
+
+menuButton.addEventListener("click", () => {
+
+  const isOpen = navigation.classList.toggle("open");
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+
+  menuButton.textContent = isOpen ? "✕" : "☰";
+
+});
+
+document.querySelectorAll("#navigation a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    navigation.classList.remove("open");
+
+    menuButton.setAttribute("aria-expanded", "false");
+
+    menuButton.textContent = "☰";
+
+  });
+
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener(
+  "submit",
+  event => {
+
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+      "Thank you! This is a demonstration form and does not send messages.";
+
+    event.target.reset();
+
+  }
+);
+
+</script>
+
+</body>
+</html>
