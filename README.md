@@ -3,7 +3,7 @@ A Modern University History Department Website
 
 
 
-
+  
 Features:
 
 Responsive website layout.
@@ -28,7 +28,7 @@ Automatic copyright year.
 
 
 
-
+  
 Technologies Used:
 
 HTML5
