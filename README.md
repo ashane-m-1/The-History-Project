@@ -6,33 +6,33 @@ A Modern University History Department Website
   
 - Features:
 
-Responsive website layout.
++ Responsive website layout.
 
-Navigation menu with smooth scrolling.
++ Navigation menu with smooth scrolling.
 
-Department introduction section.
++ Department introduction section.
 
-Academic programs showcase.
++ Academic programs showcase.
 
-Faculty profiles.
++ Faculty profiles.
 
-Student stories and research sections.
++ Student stories and research sections.
 
-Testimonial section.
++ Testimonial section.
 
-Video placeholder.
++ Video placeholder.
 
-Contact form demonstration.
++ Contact form demonstration.
 
-Automatic copyright year.
++ Automatic copyright year.
 
 
 
   
 - Technologies Used:
 
-HTML5
++ HTML5
 
-CSS3
++ CSS3
 
-JavaScript
++ JavaScript
